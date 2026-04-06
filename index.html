@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="PLATO++: Pose-Conditioned Part-Aware Object Generation via Residual Structure Learning.">
+  <meta name="keywords" content="object generation, object parts, generative models, pose conditioning">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PLATO++: Pose-Conditioned Part-Aware Object Generation via Residual Structure Learning</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+
+  <style>
+    .method-tag {
+      display: inline-block;
+      background: #f0f4ff;
+      border: 1px solid #c5d3f0;
+      border-radius: 6px;
+      padding: 4px 12px;
+      margin: 4px;
+      font-size: 0.9rem;
+      color: #3355aa;
+      font-weight: 600;
+    }
+    .results-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 1rem 0;
+    }
+    .results-table th, .results-table td {
+      border: 1px solid #ddd;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .results-table th {
+      background: #f0f4ff;
+      font-weight: 700;
+    }
+    .results-table tr:nth-child(even) {
+      background: #f8f9fc;
+    }
+    .results-table .best {
+      font-weight: 700;
+      color: #2244bb;
+    }
+    .venue-badge {
+      display: inline-block;
+      background: #c8000a;
+      color: white;
+      border-radius: 6px;
+      padding: 4px 14px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+    .fig-caption {
+      font-family: 'Times New Roman', serif;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-top: 0.6rem;
+      color: #333;
+    }
+    .contribution-box {
+      background: #f5f7ff;
+      border-left: 4px solid #3355aa;
+      border-radius: 4px;
+      padding: 12px 16px;
+      margin-bottom: 1rem;
+    }
+    .contribution-box h4 {
+      font-weight: 700;
+      color: #2244bb;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+
+<!--HERO / TITLE-->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+
+          <h1 class="title is-2 publication-title">PLATO++</h1>
+          <h2 class="title is-4 publication-title" style="margin-top:-0.5rem;">
+            Pose-Conditioned Part-Aware Object Generation<br>via Residual Structure Learning
+          </h2>
+
+          <!-- Venue badge -->
+          <div style="margin: 1rem 0;">
+            <span class="venue-badge">CVPR 2026 Workshop CVEU</span>
+          </div>
+
+          <!-- Authors -->
+          <div class="is-size-5 publication-authors" style="margin-top: 0.8rem;">
+            <span class="author-block">Varghese P Kuruvilla<sup>1</sup>,&nbsp;</span>
+            <span class="author-block"><a href="https://harish-jhr.github.io/" target="_blank">Harishwar Rao J.</a><sup>2</sup>,&nbsp;</span>
+            <span class="author-block"><a href="https://ravika.github.io/" target="_blank">Ravi Kiran Sarvadevabhatla</a><sup>1</sup></span>
+          </div>
+
+          <!-- Institutions -->
+          <div class="is-size-6 publication-authors" style="margin-top: 0.4rem; color: #555;">
+            <span><sup>1</sup>International Institute of Information Technology, Hyderabad</span>
+            &nbsp;&nbsp;
+            <span><sup>2</sup>Indian Institute of Science Education and Research, Bhopal</span>
+          </div>
+
+          <!-- Links -->
+          <div class="column has-text-centered" style="margin-top: 1.2rem;">
+            <div class="publication-links">
+
+              <!-- Paper link (OpenReview / CVPR) -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+
+              <!-- GitHub Code -->
+              <span class="link-block">
+                <a href="#"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!--TEASER -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body" style="padding-top: 0;">
+      <img src="images/Plato_v2_teaser_image_v3.png" alt="PLATO++ Teaser" style="width:100%;">
+      <p class="fig-caption">
+        <b>Figure 1.</b> Overview of PLATO++: Our framework disentangles coarse pose control from fine-grained
+        structural synthesis, enabling high-fidelity layout and image generation conditioned on user-specified
+        object class, part list, and target orientation.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!--ABSTRACTA-->
+<section class="section" style="background-color:#efeff081;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            While modern generative models produce highly photorealistic images, they often struggle to
+            synthesize articulated objects that follow user-specified spatial configurations. In particular,
+            these models exhibit a strong canonical bias, frequently reverting to average poses or producing
+            anatomically inconsistent structures under uncommon viewpoints. Although recent approaches such as
+            PLATO improve local anatomical plausibility through part-aware representations, they lack
+            mechanisms for controllable global pose generation.
+          </p>
+          <p>
+            We introduce <b>PLATO++</b>, a two-stage generative framework for pose-conditioned object synthesis.
+            In the first stage, a hierarchical graph convolutional variational autoencoder generates structured
+            part layouts conditioned on the object class, part specification, and target orientation. By learning
+            pose embeddings corresponding to cardinal directions (N, S, E, W, NE, NW, SE, SW), the model produces
+            anatomically consistent layouts with controllable global orientation while preserving fine-grained
+            structural relationships between parts.
+          </p>
+          <p>
+            In the second stage, the generated layouts are used to guide a layout-conditioned diffusion
+            transformer that synthesizes images consistent with the predicted part layout. Experiments demonstrate
+            that PLATO++ significantly improves pose controllability and structural diversity compared to existing
+            part-aware generation methods, enabling the synthesis of valid layouts and images for long-tail,
+            non-canonical object poses.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!--KEY CONTRIBUTIONS-->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-five-fifths">
+        <h2 class="title is-3">Key Contributions</h2>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+
+        <div class="contribution-box">
+          <h4>Dual-Granularity Pose Control</h4>
+          <p>A hierarchical pose conditioning mechanism that models pose at two levels: (1) coarse global
+          orientation via discrete cardinal direction embeddings, and (2) fine-grained articulation via
+          continuous FiLM-style latent modulation.</p>
+        </div>
+
+        <div class="contribution-box">
+          <h4>Residual Structure Learning</h4>
+          <p>A residual adjacency formulation for graph-based VAEs that models part connectivity as a residual
+          correction to a learned class-specific base skeleton. This stabilizes structure prediction while
+          enabling diverse, non-canonical articulated configurations.</p>
+        </div>
+
+        <div class="contribution-box">
+          <h4>Generative Layout-to-Image Pipeline</h4>
+          <p>An end-to-end pipeline that converts structured part layouts into a control representation fed
+          to a layout-conditioned diffusion transformer (OminiControl), synthesizing photorealistic images
+          for underrepresented object poses.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!--ARCHITECTURE-->
+<section class="section" style="background-color:#e4e4f781;">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Method</h2>
+      </div>
+    </div>
+
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <img src="images/platov2_consolidated_architecture.png"
+             alt="PLATO++ Architecture" style="width:100%;">
+        <p class="fig-caption">
+          <b>Figure 2.</b> Architecture of the PLATO++ layout generator. Pose conditioning (<b>1</b>) introduces
+          coarse-to-fine control using PCA-derived pose embeddings and FiLM modulation. Residual adjacency
+          prediction (<b>2</b>) enables adaptive part connectivity. A GCN refinement decoder iteratively updates
+          the layout to produce the final structured output.
+        </p>
+      </div>
+    </div>
+
+    <div class="columns is-centered" style="margin-top: 2rem;">
+      <div class="column is-four-fifths">
+        <h3 class="title is-5">How it works</h3>
+        <div class="content has-text-justified">
+          <p>
+            <b>Stage 1 — Layout Generator:</b> Given an object class, part list, and target pose direction,
+            a GCN encoder compresses the input graph into a latent code. The hierarchical decoder then reconstructs
+            part bounding boxes using (i) pose embeddings for global orientation control and (ii) a residual
+            adjacency predictor for instance-adaptive part connectivity. Gumbel-Sigmoid relaxation with a
+            straight-through estimator allows discrete graph structures to remain differentiable during training.
+          </p>
+          <p>
+            <b>Stage 2 — Image Generator:</b> The generated part layout is converted into an ellipse-inscribed
+            control image, which conditions a diffusion transformer (OminiControl) alongside a descriptive
+            text prompt. This two-stage design ensures the synthesized image respects both semantic content
+            and structural constraints.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!--RESULTS-->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <h2 class="title is-3">Results</h2>
+      </div>
+    </div>
+
+    <!-- Pose Control -->
+    <h3 class="title is-4" style="color:#0055cc; margin-bottom: 0.5rem;">
+      Pose-Controlled Generation
+    </h3>
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <img src="images/Platov2_pose_cond.png" alt="Pose Control Results" style="width:100%;">
+        <p class="fig-caption">
+          <b>Figure 3.</b> Qualitative results on pose-conditioned generation. Given an object class and a
+          target pose (e.g., NorthEast, NorthWest), the model generates images consistent with the specified
+          orientation across diverse categories. Colored bounding boxes denote the predicted spatial layout of
+          semantic parts.
+        </p>
+      </div>
+    </div>
+
+    <!-- Pose accuracy table -->
+    <div class="columns is-centered" style="margin-top: 1.5rem;">
+      <div class="column is-half has-text-centered">
+        <h4 class="title is-5">Pose Control Accuracy</h4>
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>Directions</th>
+              <th>Accuracy &uarr;</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(N, S, E, W)</td>
+              <td class="best">77.6%</td>
+            </tr>
+            <tr>
+              <td>(N, S, E, W, NE, NW, SE, SW)</td>
+              <td>61.2%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="fig-caption">Percentage of generated layouts whose orientation matches the input pose condition.</p>
+      </div>
+    </div>
+
+    <hr style="margin: 2.5rem 0;">
+
+    <!-- Learnable Adjacency -->
+    <h3 class="title is-4" style="color:#0055cc; margin-bottom: 0.5rem;">
+      Learnable Adjacency
+    </h3>
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <img src="images/platov2_learnable_adjacency.png" alt="Learnable Adjacency Results" style="width:100%;">
+        <p class="fig-caption">
+          <b>Figure 4.</b> Qualitative results on adjacency prediction. PLATO++ generates non-canonical part
+          interactions (e.g., tail–paw overlap in cats, head–leg intersection in cows) that cannot be captured
+          by a fixed graph, demonstrating the flexibility of residual adjacency.
+        </p>
+      </div>
+    </div>
+
+    <!-- mIoU tables -->
+    <div class="columns is-centered" style="margin-top: 1.5rem;">
+
+      <div class="column is-half has-text-centered">
+        <h4 class="title is-5">Layout Reconstruction (mIoU)</h4>
+        <table class="results-table">
+          <thead>
+            <tr><th>Model</th><th>mIoU &uarr;</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>PLATO</td><td>0.46</td></tr>
+            <tr><td class="best">PLATO++ (Ours)</td><td class="best">0.57</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="column is-half has-text-centered">
+        <h4 class="title is-5">Adjacency Strategy Ablation</h4>
+        <table class="results-table">
+          <thead>
+            <tr><th>Adjacency Strategy</th><th>mIoU &uarr;</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Fixed Adjacency (A<sub>fixed</sub>)</td><td>0.47</td></tr>
+            <tr><td>Full Adjacency Prediction</td><td>0.46</td></tr>
+            <tr><td class="best">Residual Adjacency (Ours)</td><td class="best">0.57</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <hr style="margin: 2.5rem 0;">
+
+    <!-- Image generation pipeline -->
+    <h3 class="title is-4" style="color:#0055cc; margin-bottom: 0.5rem;">
+      Image Generation Pipeline
+    </h3>
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <img src="images/platov2_control_pipeline.png" alt="Control Pipeline" style="width:100%;">
+        <p class="fig-caption">
+          <b>Figure 5.</b> Layout-to-image pipeline. Generated part layouts are converted to ellipse-based
+          control images and fed to an OminiControl diffusion transformer for final image synthesis.
+        </p>
+      </div>
+    </div>
+
+    <hr style="margin: 2.5rem 0;">
+
+    <!-- Part-level metrics -->
+    <h3 class="title is-4" style="color:#0055cc; margin-bottom: 0.5rem;">
+      Part-Level Evaluation
+    </h3>
+    <div class="columns is-centered has-text-centered">
+      <div class="column">
+        <img src="images/Part_level_metric.png" alt="Part-Level Metrics" style="width:80%; margin: auto; display:block;">
+        <p class="fig-caption">
+          <b>Figure 6.</b> Part-Layout-F1 (PL-F1) and Part-Layout-IoU (PL-IoU) metrics evaluate adherence to
+          specified part layouts. PLATO++ outperforms PLATO on both metrics.
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!--CITATION-->
+<section class="section" id="Citation" style="background-color:#efeff081;">
+  <div class="container is-max-desktop content">
+    <h2 class="title">Citation</h2>
+    <pre style="background:#f5f5f5; border-radius:6px; padding:1.2rem; overflow-x:auto;"><code>@inproceedings{kuruvilla2026platoplusplus,
+  title     = {PLATO++: Pose-Conditioned Part-Aware Object Generation via Residual Structure Learning},
+  author    = {Kuruvilla, Varghese P and {Harishwar Rao J.} and Sarvadevabhatla, Ravi Kiran},
+  booktitle = {CVPR Workshop on Computer Vision in the Wild (CVEU)},
+  year      = {2026},
+}</code></pre>
+  </div>
+</section>
+
+
+<!--ACKNOWLEDGEMENT-->
+<section class="section" id="Acknowledgement">
+  <div class="container is-max-desktop content">
+    <h2 class="title">Acknowledgement</h2>
+    <p>
+      This website is adapted from
+      <a href="https://github.com/nerfies/nerfies.github.io" target="_blank">Nerfies</a> and
+      <a href="https://plato-gen.github.io" target="_blank">PLATO</a>, licensed under a
+      <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
+        Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+    </p>
+    <p>
+      PLATO++ builds on the PLATO framework developed at the International Institute of Information
+      Technology, Hyderabad.
+    </p>
+  </div>
+</section>
+
+
+</body>
+</html>
